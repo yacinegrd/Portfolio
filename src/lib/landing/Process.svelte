@@ -34,9 +34,9 @@
   <div class="layout">
     <div class="intro">
       <span class="kicker">Process</span>
-      <h2 id="process-h">How a project runs</h2>
+      <h2 id="process-h" data-split>How a project runs</h2>
       <p>Four steps, the same every time. You always know where we are and what you'll get next.</p>
-      <div class="counter" aria-hidden="true"><span class="big">0{active + 1}</span><span class="of">/04</span></div>
+      <div class="counter" aria-hidden="true">{#key active}<span class="big roll">0{active + 1}</span>{/key}<span class="of">/04</span></div>
       <div class="meter" aria-hidden="true"><div style="width: {((active + 1) / 4) * 100}%"></div></div>
     </div>
     <ol>
@@ -98,4 +98,6 @@
   .yours b { color: var(--paper); font-weight: 500; }
   .short { font-size: 15px; line-height: 1.6; color: #8d8a84; }
   @media (max-width: 900px) { .intro { position: static; } .counter { display: none; } }
+  .roll { display: inline-block; animation: roll 500ms var(--ease); }
+  @keyframes roll { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>

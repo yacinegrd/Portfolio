@@ -23,10 +23,10 @@
 <section id="work" class="section" aria-labelledby="work-h">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="work-h">Selected work</h2>
+      <h2 id="work-h" data-split>Selected work</h2>
       <span class="count">{String(shown.length).padStart(2, "0")} projects</span>
     </div>
-    <div class="bar">
+    <div class="bar" data-reveal="0.15">
       <div class="chips" role="group" aria-label="Filter projects">
         {#each filters as f}
           <button type="button" class:on={filter === f.id} aria-pressed={filter === f.id} on:click={() => pick(f.id)}>{f.label} {f.count}</button>
@@ -39,7 +39,7 @@
     </div>
   </div>
   <div class="wrap viewport">
-    <ul style="transform: translateX({-offset * STEP}px)">
+    <ul data-stagger style="transform: translateX({-offset * STEP}px)">
       {#each shown as p, i (p.id)}
         <li>
           <a href={p.url} target="_blank" rel="noopener">

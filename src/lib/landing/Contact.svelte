@@ -7,8 +7,8 @@
 <section id="contact" aria-labelledby="contact-h">
   <div class="wrap inner">
     <div class="top">
-      <h2 id="contact-h">Let's build what<br />your business runs on.</h2>
-      <a class="mail" href="mailto:{email}">{email} ↗</a>
+      <h2 id="contact-h" data-split>Let's build what<br />your business runs on.</h2>
+      <a class="mail" data-reveal="0.3" href="mailto:{email}">{email} ↗</a>
     </div>
     <div class="foot">
       <div class="links">

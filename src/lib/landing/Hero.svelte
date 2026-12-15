@@ -1,7 +1,7 @@
 <section id="top" class="wrap hero">
   <div class="text">
     <p class="eyebrow"><span class="dot"></span>Full-stack developer for business software, based in Algeria</p>
-    <h1>Yacine<br />Guerandi</h1>
+    <h1 data-intro>Yacine<br />Guerandi</h1>
     <div class="row">
       <p class="lede">I build the software businesses run on: SaaS products, ERP systems, and the automation that keeps them running without the busywork.</p>
       <div class="ctas">
@@ -11,7 +11,7 @@
     </div>
   </div>
   <figure>
-    <img src="/my-image.png" alt="Portrait of Yacine Guerandi" width="612" height="612" />
+    <div class="frame"><img src="/my-image.png" alt="Portrait of Yacine Guerandi" width="612" height="612" fetchpriority="high" /></div>
     <figcaption><span>Yacine</span><span>Master's student, Computer Science</span></figcaption>
   </figure>
 </section>
@@ -29,6 +29,7 @@
   .btn:hover { border-color: var(--paper); }
   .btn.primary { background: var(--paper); color: var(--ink); font-weight: 600; border-color: var(--paper); }
   figure { flex: 1 1 340px; max-width: 420px; }
-  img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 4px; height: auto; }
+  .frame { overflow: hidden; border-radius: 4px; }
+  img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 4px; height: auto; }
   figcaption { margin-top: 12px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
 </style>

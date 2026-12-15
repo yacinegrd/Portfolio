@@ -49,9 +49,18 @@ img { display: block; max-width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* X-ray easter egg */
 .xray section, .xray header { outline: 1px dashed rgba(255, 91, 35, 0.7); outline-offset: -1px; }
 .xray h1, .xray h2, .xray h3, .xray p, .xray a, .xray img, .xray li, .xray figure { outline: 1px solid rgba(255, 91, 35, 0.5); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Split words (see src/lib/motion.js) */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.w-i { display: inline-block; will-change: transform; }
