@@ -81,7 +81,7 @@ export function initMotion() {
   if (reduced) return () => {};
 
   ScrollTrigger.config({ ignoreMobileResize: true });
-  lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1, smoothWheel: true });
   lenis.on("scroll", ScrollTrigger.update);
   const tick = (t) => lenis.raf(t * 1000);
   gsap.ticker.add(tick);
@@ -95,7 +95,7 @@ export function initMotion() {
     const target = id.length > 1 && document.querySelector(id);
     if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(target, { offset: id === "#top" ? -200 : -24, duration: 1.4 });
+    lenis.scrollTo(target, { offset: id === "#top" ? -200 : -24, duration: 1 });
     history.replaceState(null, "", id);
   };
   document.addEventListener("click", onClick);
