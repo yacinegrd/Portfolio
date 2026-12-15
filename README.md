@@ -30,7 +30,7 @@ the undo button.
    | `ADMIN_PASSWORD_HASH` | output of step 2 |
    | `SESSION_SECRET` | output of step 3 |
    | `GITHUB_TOKEN` | token from step 1 |
-   | `GITHUB_REPO` | `yacinegrd/Portfolio` |
+   | `GITHUB_REPO` | `yacinegrd/portfolio` |
    | `GITHUB_BRANCH` | `main` |
 
 5. Redeploy.
