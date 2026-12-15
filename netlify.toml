@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# GITHUB_BRANCH ("main") and GITHUB_REPO are not secrets. Without this, Netlify's
+# secret scanner fails the build because the word "main" appears in the code.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "GITHUB_BRANCH,GITHUB_REPO"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
