@@ -48,3 +48,7 @@ dist
 .DS_Store
 
 tmp
+# Secrets
+.env
+.env.*
+.netlify

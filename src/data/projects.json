@@ -1,0 +1,10 @@
+{
+  "projects": [
+    { "id": "idklair-agency", "title": "Idklair Agency", "type": "Agency website", "category": "web", "url": "https://idklair.com", "cover": "/work/idklair.png", "color": "#1D1842", "description": "", "featured": true, "published": true },
+    { "id": "l-escale", "title": "L'escale", "type": "Restaurant website", "category": "web", "url": "https://l-escale.netlify.app/", "cover": "/work/escale.png", "color": "#2B463B", "description": "", "featured": true, "published": true },
+    { "id": "ui-color-tester", "title": "UI Color Tester", "type": "Tool", "category": "tool", "url": "https://ui-color-tester.netlify.app", "cover": "/work/ui-color-tester.png", "color": "#194138", "description": "", "featured": false, "published": true },
+    { "id": "quartier-d-affaires", "title": "Quartier D'affaires", "type": "Website", "category": "web", "url": "https://development.idklair.com/", "cover": "/work/qa.png", "color": "#51258C", "description": "", "featured": false, "published": true },
+    { "id": "green-flow-tech", "title": "Green Flow Tech", "type": "Website", "category": "web", "url": "https://green-flow-tech.netlify.app/", "cover": "/work/gft.png", "color": "#111D1B", "description": "", "featured": false, "published": true },
+    { "id": "pro-pure-parfums", "title": "Pro Pure Parfums", "type": "Online store", "category": "store", "url": "https://www.pro-pure-parfums.dz", "cover": "/work/ppp.png", "color": "#2D2D2D", "description": "", "featured": false, "published": true }
+  ]
+}
