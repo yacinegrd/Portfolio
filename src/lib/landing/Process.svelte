@@ -42,22 +42,18 @@
     <ol>
       {#each steps as s, i}
         <li bind:this={items[i]} aria-current={i === active ? "step" : undefined}>
-          {#if i < steps.length - 1}<span class="line" class:done={i < active}></span>{/if}
+          {#if i < steps.length - 1}<span class="line" class:done={i < active}><span class="lf"></span></span>{/if}
           <span class="dot" class:done={i < active} class:now={i === active} aria-hidden="true">0{i + 1}</span>
           <div class="content">
             <button type="button" on:click={() => pick(i)}>
               <span class="title" class:now={i === active} class:past={i < active}>{s.title}</span>
               <span class="state">{i < active ? "Done" : i === active ? "Now" : ""}</span>
             </button>
-            {#if i === active}
-              <div class="card">
+              <div class="card" class:now={i === active}>
                 <p class="body">{s.body}</p>
                 <div class="gets">{#each s.gets as g}<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF5B23" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{g}</span>{/each}</div>
                 <p class="yours"><b>Your part:</b> {s.yours}</p>
               </div>
-            {:else}
-              <p class="short">{s.short}</p>
-            {/if}
           </div>
         </li>
       {/each}
@@ -78,8 +74,9 @@
   .meter div { height: 2px; background: var(--signal); transition: width 500ms var(--ease); }
   ol { flex: 999 1 620px; min-width: 0; }
   li { position: relative; display: flex; gap: 32px; padding-bottom: 48px; }
-  .line { position: absolute; left: 27px; top: 60px; bottom: 4px; width: 2px; background: rgba(238, 236, 231, 0.14); transition: background 400ms; }
-  .line.done { background: var(--signal); }
+  .line { position: absolute; left: 27px; top: 60px; bottom: 4px; width: 2px; background: rgba(238, 236, 231, 0.14); overflow: hidden; }
+  .lf { position: absolute; inset: 0; background: var(--signal); transform-origin: top; transform: scaleY(0); }
+  @media (prefers-reduced-motion: reduce) { .line.done .lf { transform: none; } }
   .dot { flex: none; width: 56px; height: 56px; border-radius: 56px; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #8d8a84; border: 2px solid rgba(238, 236, 231, 0.2); background: var(--ink); transition: all 300ms; }
   .dot.now { color: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 6px rgba(255, 91, 35, 0.14); }
   .dot.done { background: var(--signal); border-color: var(--signal); color: var(--ink); }
@@ -90,7 +87,8 @@
   .title.past { color: var(--muted); }
   .title.now, .content button:hover .title { color: var(--paper); }
   .state { font-size: 14px; color: var(--muted); white-space: nowrap; }
-  .card { display: flex; flex-direction: column; gap: 20px; padding: 24px; background: #141413; border: 1px solid rgba(238, 236, 231, 0.1); border-radius: 10px; }
+  .card { display: flex; flex-direction: column; gap: 20px; padding: 24px; background: #141413; border: 1px solid rgba(238, 236, 231, 0.1); border-radius: 10px; opacity: 0.4; transform: scale(0.98); transform-origin: left top; transition: opacity 500ms var(--ease), transform 500ms var(--ease), border-color 500ms; }
+  .card.now { opacity: 1; transform: none; border-color: rgba(255, 91, 35, 0.35); }
   .body { font-size: 17px; line-height: 1.6; color: #d6d3cc; }
   .gets { display: flex; flex-wrap: wrap; gap: 8px; }
   .gets span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 100px; border: 1px solid rgba(238, 236, 231, 0.16); font-size: 14px; }

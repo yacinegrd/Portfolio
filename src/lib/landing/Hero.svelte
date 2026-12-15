@@ -1,3 +1,7 @@
+<script>
+  import { magnetic } from "../motion.js";
+</script>
+
 <section id="top" class="wrap hero">
   <div class="text">
     <p class="eyebrow"><span class="dot"></span>Full-stack developer for business software, based in Algeria</p>
@@ -5,8 +9,8 @@
     <div class="row">
       <p class="lede">I build the software businesses run on: SaaS products, ERP systems, and the automation that keeps them running without the busywork.</p>
       <div class="ctas">
-        <a class="btn primary" href="#contact">Discuss your project</a>
-        <a class="btn" href="#work">See the work ↓</a>
+        <a class="btn primary" href="#contact" use:magnetic>Discuss your project</a>
+        <a class="btn" href="#work" use:magnetic>See the work ↓</a>
       </div>
     </div>
   </div>
@@ -26,9 +30,10 @@
   .lede { max-width: 460px; font-size: 20px; line-height: 1.5; color: #d6d3cc; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { border: 1px solid rgba(238, 236, 231, 0.24); border-radius: 100px; padding: 15px 28px; font-weight: 500; font-size: 15px; transition: background 180ms, color 180ms; }
+  .btn { display: inline-block; }
   .btn:hover { border-color: var(--paper); }
   .btn.primary { background: var(--paper); color: var(--ink); font-weight: 600; border-color: var(--paper); }
-  figure { flex: 1 1 340px; max-width: 420px; }
+  figure { flex: 1 1 340px; max-width: 420px; will-change: transform; }
   .frame { overflow: hidden; border-radius: 4px; }
   img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 4px; height: auto; }
   figcaption { margin-top: 12px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }

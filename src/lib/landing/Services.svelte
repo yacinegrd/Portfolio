@@ -1,6 +1,6 @@
 <script>
   import { onMount, onDestroy } from "svelte";
-  import { slide } from "svelte/transition";
+  import { fly } from "svelte/transition";
   import { flip } from "svelte/animate";
 
   const services = [
@@ -121,7 +121,7 @@
             {#key tab}
               <div class="rows">
                 {#each rows as r (r.id)}
-                  <div class="r" class:fresh={r.fresh} in:slide={{ duration: 380 }} animate:flip={{ duration: 380 }}>
+                  <div class="r" class:fresh={r.fresh} in:fly={{ y: -14, duration: 420 }} animate:flip={{ duration: 380 }}>
                     {#each r.cells as c, k}<span class:st={k === 3} data-s={k === 3 ? c : null}>{c}</span>{/each}
                   </div>
                 {/each}

@@ -1,4 +1,5 @@
 <script>
+  import { magnetic, follow } from "../motion.js";
   import data from "../../data/projects.json";
   import { CATEGORIES } from "../../data/categories.js";
 
@@ -33,19 +34,20 @@
         {/each}
       </div>
       <div class="nav">
-        <button type="button" aria-label="Previous projects" disabled={offset === 0} on:click={() => (offset = Math.max(0, offset - 1))}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-        <button type="button" class="next" aria-label="Next projects" disabled={offset >= max} on:click={() => (offset = Math.min(max, offset + 1))}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+        <button type="button" use:magnetic aria-label="Previous projects" disabled={offset === 0} on:click={() => (offset = Math.max(0, offset - 1))}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <button type="button" use:magnetic class="next" aria-label="Next projects" disabled={offset >= max} on:click={() => (offset = Math.min(max, offset + 1))}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
       </div>
     </div>
   </div>
   <div class="wrap viewport">
-    <ul data-stagger style="transform: translateX({-offset * STEP}px)">
+    <ul style="transform: translateX({-offset * STEP}px)">
       {#each shown as p, i (p.id)}
         <li>
-          <a href={p.url} target="_blank" rel="noopener">
+          <a href={p.url} target="_blank" rel="noopener" use:follow>
             <div class="cover" style="background: {p.color}">
               <img src={p.cover} alt="{p.title} cover" loading="lazy" />
               <span class="type">{p.type}</span>
+              <span class="follow" aria-hidden="true">View project ↗</span>
             </div>
             <div class="meta"><span class="title">{p.title}</span><span class="n">0{i + 1} ↗</span></div>
           </a>
@@ -71,9 +73,15 @@
   li { flex: none; width: min(420px, 82vw); }
   li a { display: flex; flex-direction: column; gap: 18px; }
   .cover { position: relative; height: 480px; border-radius: 14px; overflow: hidden; }
-  .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
-  li a:hover img { transform: scale(1.03); }
-  .type { position: absolute; top: 16px; left: 16px; padding: 6px 12px; border-radius: 100px; background: rgba(12, 12, 11, 0.7); font-size: 13px; font-weight: 500; }
+  .cover img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; transition: scale 700ms var(--ease); will-change: transform; }
+  li a:hover img { scale: 1.05; }
+  .follow { position: absolute; left: 0; top: 0; z-index: 2; padding: 10px 16px; border-radius: 100px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; scale: 0.6; translate: -50% -50%; transition: opacity 250ms var(--ease), scale 350ms var(--ease); }
+  li a:hover .follow { opacity: 1; scale: 1; }
+  .follow { display: none; }
+  @media (hover: hover) and (pointer: fine) { .follow { display: block; } }
+  .meta .title { transition: color 250ms; }
+  li a:hover .meta .title { color: var(--signal); }
+  .type { z-index: 1; position: absolute; top: 16px; left: 16px; padding: 6px 12px; border-radius: 100px; background: rgba(12, 12, 11, 0.7); font-size: 13px; font-weight: 500; }
   .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .title { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -0.02em; }
   .n { font-size: 14px; color: var(--muted); }

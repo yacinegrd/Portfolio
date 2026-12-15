@@ -1,4 +1,5 @@
 <script>
+  import { magnetic } from "../motion.js";
   export let email;
   export let phone;
   const year = new Date().getFullYear();
@@ -8,7 +9,7 @@
   <div class="wrap inner">
     <div class="top">
       <h2 id="contact-h" data-split>Let's build what<br />your business runs on.</h2>
-      <a class="mail" data-reveal="0.3" href="mailto:{email}">{email} ↗</a>
+      <a class="mail" data-reveal="0.3" use:magnetic href="mailto:{email}">{email} ↗</a>
     </div>
     <div class="foot">
       <div class="links">
